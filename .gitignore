@@ -15,3 +15,6 @@ web/.impeccable/review/
 .env
 .env.*
 .DS_Store
+
+# Ảnh chụp từ scripts/e2e_check.py
+screenshots/

@@ -5,8 +5,6 @@ Web demo cho đồ án tốt nghiệp về **học tăng dần theo lớp không
 **Dùng thử:** https://datn-135602330362.asia-southeast1.run.app
 (Lần mở đầu có thể phải chờ 10–30 giây để server khởi động.)
 
-![Ba mô hình nhận diện cùng một video](screenshots/1920x1080.png)
-
 ## Ba mô hình được so sánh
 
 | | Cách học | Kết quả mong đợi trên đồ cũ |
@@ -206,7 +204,6 @@ DATN/
 ├── bundle/               # mô hình (models/), video mẫu (samples/), meta.json
 ├── scripts/              # e2e_check.py, make_fake_bundle.py
 ├── tests/                # pytest cho API
-├── screenshots/          # ảnh chụp giao diện
 ├── Dockerfile
 └── deploy.sh
 ```
