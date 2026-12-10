@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+outputs/
+
+# Web (web/.gitignore bỏ node_modules, dist)
+web/.impeccable/questions/
+web/.impeccable/wait.out
+web/.impeccable/review/
+
+# Khác
+*.log
+.env
+.env.*
+.DS_Store

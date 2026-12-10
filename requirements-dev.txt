@@ -1,0 +1,6 @@
+# Chỉ dùng khi phát triển và kiểm thử (không cài vào image Docker).
+-r requirements.txt
+pytest
+httpx
+imageio-ffmpeg     # scripts/make_fake_bundle.py: ghi video mẫu H.264 để trình duyệt phát được
+playwright         # scripts/e2e_check.py: kiểm thử giao diện bằng trình duyệt thật

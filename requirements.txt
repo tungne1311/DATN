@@ -1,0 +1,9 @@
+# Trên máy không có GPU, cài torch bản CPU trước cho nhẹ:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+torchvision>=0.17
+numpy
+opencv-python-headless
+fastapi>=0.115
+uvicorn[standard]
+python-multipart

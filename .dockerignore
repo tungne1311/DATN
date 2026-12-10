@@ -1,0 +1,24 @@
+# Môi trường và file sinh ra khi chạy
+.venv
+**/node_modules
+web/dist
+outputs
+**/__pycache__
+**/*.pyc
+.pytest_cache
+screenshots
+tests
+scripts
+pytest.ini
+requirements-dev.txt
+
+# Server chỉ cần JSON hộp bao của video mẫu (để tự nhận video mẫu theo tên file), không cần MP4 và phông chữ.
+bundle/samples/*.mp4
+bundle/fonts
+
+# Không đưa vào image
+Dockerfile
+.dockerignore
+.gcloudignore
+deploy.sh
+*.md

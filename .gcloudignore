@@ -1,0 +1,13 @@
+# File KHÔNG tải lên Cloud Build khi chạy `gcloud run deploy --source .`
+# (không có file này, gcloud sẽ tải cả .venv nặng vài GB).
+.gcloudignore
+.venv/
+**/node_modules/
+web/dist/
+outputs/
+**/__pycache__/
+.pytest_cache/
+screenshots/
+bundle/samples/*.mp4
+bundle/fonts/
+web/.impeccable/

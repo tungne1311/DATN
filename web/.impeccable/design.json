@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T12:30:00+07:00",
+  "title": "Design System: Demo EFCIL",
+  "extensions": {
+    "colorMeta": {
+      "ground": { "role": "neutral", "displayName": "Cool Ground", "canonical": "oklch(0.975 0.003 250)", "tonalRamp": ["oklch(0.2 0.006 250)", "oklch(0.32 0.006 250)", "oklch(0.45 0.006 250)", "oklch(0.58 0.005 250)", "oklch(0.7 0.004 250)", "oklch(0.82 0.004 250)", "oklch(0.92 0.003 250)", "oklch(0.975 0.003 250)"] },
+      "panel": { "role": "neutral", "displayName": "White Panel", "canonical": "oklch(1 0 0)" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "oklch(0.2 0.012 255)" },
+      "primary": { "role": "primary", "displayName": "Bench Ink", "canonical": "oklch(0.22 0.014 255)", "tonalRamp": ["oklch(0.15 0.012 255)", "oklch(0.22 0.014 255)", "oklch(0.33 0.014 255)", "oklch(0.45 0.014 255)", "oklch(0.58 0.012 255)", "oklch(0.72 0.01 255)", "oklch(0.86 0.006 255)", "oklch(0.95 0.004 255)"] },
+      "primary-foreground": { "role": "neutral", "displayName": "Near White", "canonical": "oklch(0.985 0.002 250)" },
+      "muted": { "role": "neutral", "displayName": "Muted Fill", "canonical": "oklch(0.955 0.004 250)" },
+      "muted-foreground": { "role": "neutral", "displayName": "Quiet Ink", "canonical": "oklch(0.48 0.014 255)" },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "oklch(0.905 0.006 250)" },
+      "input-stroke": { "role": "neutral", "displayName": "Field Stroke", "canonical": "oklch(0.88 0.008 250)" },
+      "stage": { "role": "neutral", "displayName": "Stage", "canonical": "oklch(0.17 0.008 255)" },
+      "verdict-ok": { "role": "secondary", "displayName": "Verdict Green", "canonical": "#1e9e57", "tonalRamp": ["#0b3d21", "#115a31", "#157a43", "#1e9e57", "#4cb87c", "#86d2a6", "#c2ead2", "#e9f7ef"] },
+      "verdict-bad": { "role": "secondary", "displayName": "Verdict Red", "canonical": "#d64541", "tonalRamp": ["#4f1514", "#7a201e", "#b3322e", "#d64541", "#e2726f", "#eda3a1", "#f6d1d0", "#fcefee"] },
+      "verdict-unknown": { "role": "tertiary", "displayName": "Verdict Blue", "canonical": "#257de0", "tonalRamp": ["#0d2b4f", "#154578", "#1d64b5", "#257de0", "#5c9de8", "#9cc3f0", "#cfe1f8", "#edf4fd"] },
+      "verdict-unknown-alt": { "role": "tertiary", "displayName": "Verdict Blue Alternate", "canonical": "#9cc3f0" },
+      "role-old": { "role": "tertiary", "displayName": "Old Object Amber", "canonical": "#d97706" },
+      "role-new": { "role": "tertiary", "displayName": "New Object Teal", "canonical": "#0d9488" }
+    },
+    "typographyMeta": {
+      "live-label": { "displayName": "Live label", "purpose": "The model's current answer under each video; read from the back of the room." },
+      "page-title": { "displayName": "Page title", "purpose": "The h1 in the app bar." },
+      "title": { "displayName": "Title", "purpose": "Lens names and section headings." },
+      "body": { "displayName": "Body", "purpose": "Controls and field text." },
+      "table": { "displayName": "Table", "purpose": "Summary table and story line, tabular figures." },
+      "meta": { "displayName": "Meta", "purpose": "Subtitles, file meta, helper lines." },
+      "label": { "displayName": "Label", "purpose": "Field labels, chips, tooltips, keyboard hints." }
+    },
+    "shadows": [
+      { "name": "transport-float", "value": "0 10px 30px -12px rgb(15 23 42 / 0.35), 0 2px 6px -2px rgb(15 23 42 / 0.12)", "purpose": "The sticky transport bar only; it carries no border." },
+      { "name": "tooltip", "value": "0 6px 16px -6px rgb(0 0 0 / 0.4)", "purpose": "Label-strip tooltip on the ink fill." }
+    ],
+    "motion": [
+      { "name": "playhead", "value": "none (follows video currentTime every frame)", "purpose": "Strip cursor and canvas overlay track playback directly; no easing." },
+      { "name": "reduced-motion", "value": "durations forced to 0.01ms", "purpose": "prefers-reduced-motion disables animation and transitions." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "short-screen", "value": "innerHeight < 960px (auto-scroll lenses into view after analysis)" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled action per screen: Phân tích in the session toolbar.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>Phân tích</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border: 0; border-radius: 10px; background: oklch(0.22 0.014 255); color: oklch(0.985 0.002 250); font: 600 15px 'Be Vietnam Pro', system-ui, sans-serif; cursor: pointer; transition: background 0.15s, transform 0.1s; } .ds-btn-primary:hover { background: oklch(0.33 0.014 255); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid oklch(0.45 0.02 255); outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary actions: download JSON, fullscreen, the 0.5x toggle.",
+      "html": "<button class=\"ds-btn-outline\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/></svg>Tải kết quả (JSON)</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid oklch(0.905 0.006 250); border-radius: 10px; background: oklch(1 0 0); color: oklch(0.2 0.012 255); font: 500 14px 'Be Vietnam Pro', system-ui, sans-serif; cursor: pointer; transition: background 0.15s; } .ds-btn-outline:hover { background: oklch(0.955 0.004 250); } .ds-btn-outline:active { transform: translateY(1px); } .ds-btn-outline:focus-visible { outline: 2px solid oklch(0.45 0.02 255); outline-offset: 2px; }"
+    },
+    {
+      "name": "File Slot",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Dashed empty slot for the video or boxes file; solid once filled.",
+      "html": "<label class=\"ds-slot\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M7 3v18M17 3v18M3 12h18\"/></svg>Chọn video hoặc kéo thả vào đây</label>",
+      "css": ".ds-slot { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border: 1px dashed oklch(0.88 0.008 250); border-radius: 10px; background: oklch(0.975 0.003 250); color: oklch(0.2 0.012 255); font: 400 14px 'Be Vietnam Pro', system-ui, sans-serif; cursor: pointer; transition: border-color 0.15s, background 0.15s; } .ds-slot:hover { border-color: oklch(0.55 0.02 255); background: oklch(1 0 0); } .ds-slot:focus-visible { outline: 2px solid oklch(0.45 0.02 255); outline-offset: 2px; }"
+    },
+    {
+      "name": "App Bar",
+      "kind": "nav",
+      "description": "56px white bar: mark, product name, h1, status pill, API link.",
+      "html": "<header class=\"ds-bar\"><span class=\"ds-mark\"></span><b>Demo EFCIL</b><i class=\"ds-div\"></i><h1>Robot học thêm đồ vật mới mà không giữ ảnh cũ</h1><span class=\"ds-status\"><i></i>Sẵn sàng · CPU · 200 đồ vật</span></header>",
+      "css": ".ds-bar { display: flex; align-items: center; gap: 16px; height: 56px; padding: 0 32px; background: oklch(1 0 0); border-bottom: 1px solid oklch(0.905 0.006 250); font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: oklch(0.2 0.012 255); } .ds-bar b { font-size: 14px; font-weight: 600; } .ds-mark { width: 28px; height: 28px; border-radius: 7px; background: oklch(0.22 0.014 255); } .ds-div { width: 1px; height: 20px; background: oklch(0.905 0.006 250); } .ds-bar h1 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; } .ds-status { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border: 1px solid oklch(0.905 0.006 250); border-radius: 9999px; font-size: 12px; font-weight: 500; color: oklch(0.48 0.014 255); } .ds-status i { width: 6px; height: 6px; border-radius: 9999px; background: #1e9e57; }"
+    },
+    {
+      "name": "Verdict Badge",
+      "kind": "chip",
+      "refersTo": "verdict-badge-ok",
+      "description": "Overall verdict in each lens header; green, red or blue.",
+      "html": "<span class=\"ds-verdict ds-ok\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>Nhận đúng</span> <span class=\"ds-verdict ds-bad\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6M9 9l6 6\"/></svg>Nhận sai</span>",
+      "css": ".ds-verdict { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 9999px; border: 1px solid; font: 600 13px 'Be Vietnam Pro', system-ui, sans-serif; } .ds-ok { background: rgb(30 158 87 / 0.1); border-color: rgb(30 158 87 / 0.25); color: #157a43; } .ds-bad { background: rgb(214 69 65 / 0.1); border-color: rgb(214 69 65 / 0.25); color: #b3322e; }"
+    },
+    {
+      "name": "Role Chip",
+      "kind": "chip",
+      "refersTo": "role-chip",
+      "description": "Old or new object, as a quiet dot chip.",
+      "html": "<span class=\"ds-role\"><i style=\"background:#d97706\"></i>đồ cũ</span> <span class=\"ds-role\"><i style=\"background:#0d9488\"></i>đồ mới</span>",
+      "css": ".ds-role { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border: 1px solid oklch(0.905 0.006 250); border-radius: 9999px; background: oklch(1 0 0); font: 500 12px 'Be Vietnam Pro', system-ui, sans-serif; color: oklch(0.2 0.012 255); } .ds-role i { width: 6px; height: 6px; border-radius: 9999px; }"
+    },
+    {
+      "name": "Lens Card",
+      "kind": "card",
+      "refersTo": "lens-card",
+      "description": "One model: header, dark stage, live label, meter, history strip.",
+      "html": "<article class=\"ds-lens\"><header><span class=\"ds-idx\">2</span><div><b>Mô hình 2</b><small>phương pháp của nhóm</small></div></header><div class=\"ds-stage\"></div><div class=\"ds-read\"><span class=\"ds-live\">cốc 3</span><span class=\"ds-pct\">83%</span></div><div class=\"ds-meter\"><i style=\"width:83%\"></i></div><div class=\"ds-strip\"></div></article>",
+      "css": ".ds-lens { width: 360px; overflow: hidden; border: 1px solid oklch(0.905 0.006 250); border-radius: 14px; background: oklch(1 0 0); font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: oklch(0.2 0.012 255); } .ds-lens header { display: flex; gap: 12px; align-items: center; padding: 12px 16px; } .ds-idx { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: oklch(0.22 0.014 255); color: #fff; font-size: 12px; font-weight: 600; } .ds-lens b { display: block; font-size: 16px; } .ds-lens small { font-size: 13px; color: oklch(0.48 0.014 255); } .ds-stage { aspect-ratio: 4 / 3; background: oklch(0.17 0.008 255); } .ds-read { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 16px 6px; color: #1e9e57; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-live { font-size: 24px; } .ds-pct { font-size: 22px; } .ds-meter { margin: 0 16px; height: 4px; border-radius: 9999px; background: oklch(0.955 0.004 250); } .ds-meter i { display: block; height: 100%; border-radius: 9999px; background: #1e9e57; } .ds-strip { margin: 12px 16px 16px; height: 24px; border-radius: 3px; background: repeating-linear-gradient(90deg, #1e9e57 0 6px, #fff 6px 7px); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Three-Lens Bench",
+    "overview": "One instrument, three lenses on the same specimen. The system is a computer-vision workbench played straight, finished to the standard of tools like Roboflow: a light, cool app shell that disappears, dark stages where the video lives, and colour spent only on the verdict. It is built for a lit defense room and a projector, so every decision favours legibility from the back row over density.\n\nThe surface is an Operate tool, not a pitch. There is no hero, no marketing stack and no decoration: the app bar names the product, a one-row session toolbar holds setup, and the rest of the screen belongs to the three lenses, their shared timeline and the transport. The summary table waits below the fold.",
+    "keyCharacteristics": [
+      "Cool, near-neutral light shell; white panels with a hairline border; near-black primary.",
+      "Dark stage behind every video, the only dark surface.",
+      "Verdict green / red / blue reserved for right, wrong and unjudged; nothing else is coloured.",
+      "One typeface (Be Vietnam Pro, bundled offline) on a short scale with tabular figures.",
+      "Lucide icons only; check and cross marks are drawn, never typed."
+    ],
+    "rules": [
+      { "name": "The Verdict-Only Colour Rule", "body": "Green, red and blue mean right, wrong and unjudged. Nothing decorative may use them, and nothing else on screen is saturated except the two role dots.", "section": "colors" },
+      { "name": "The Role Dot Rule", "body": "Old versus new object is a small dot chip (amber for old, teal for new), never a filled badge, so it never competes with the verdict.", "section": "colors" },
+      { "name": "The Tabular Figures Rule", "body": "Every percentage, clock and frame counter uses tabular figures so numbers do not jitter while the video plays.", "section": "typography" },
+      { "name": "The No Eyebrow Rule", "body": "Headings stand alone; no small uppercase kicker sits above them.", "section": "typography" },
+      { "name": "The One Elevation Rule", "body": "A surface uses a border or a shadow, never both. No glass, no blur, no gradients.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep verdict colour (#1e9e57 / #d64541 / #257de0) for verdicts only.",
+      "Do draw check and cross marks with lucide icons or canvas strokes.",
+      "Do use tabular figures for every number that changes during playback.",
+      "Do keep the three lenses in the same order, size and treatment.",
+      "Do keep the stage dark and the shell light; the room is lit and projected."
+    ],
+    "donts": [
+      "Don't type unicode glyphs (✓ ✗ ← →) as icons; Be Vietnam Pro lacks some and they read as machine-made.",
+      "Don't add a kicker or eyebrow above headings.",
+      "Don't use gradients, gradient text, glass or backdrop blur.",
+      "Don't combine a border and a shadow on the same surface, or add a one-sided accent border.",
+      "Don't introduce violet or any second accent; the primary is ink."
+    ]
+  }
+}
