@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
 
-/** Chip "đồ cũ / đồ mới": chấm hổ phách cho đồ cũ, xanh mòng két cho đồ mới. */
+/** Chip "đồ thuộc task cũ / đồ mới": chấm hổ phách cho task cũ, xanh mòng két cho đồ mới. */
 export function RoleTag({ role, className }: { role: 'cũ' | 'mới' | null; className?: string }) {
   if (!role) return null
   return (
@@ -9,7 +9,7 @@ export function RoleTag({ role, className }: { role: 'cũ' | 'mới' | null; cla
       className,
     )}>
       <span className={cn('size-1.5 rounded-full', role === 'cũ' ? 'bg-amber-600' : 'bg-teal-600')} aria-hidden />
-      đồ {role}
+      {role === 'cũ' ? 'đồ thuộc task cũ' : 'đồ mới'}
     </span>
   )
 }

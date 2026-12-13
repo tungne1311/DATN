@@ -70,9 +70,6 @@ export default function App() {
         ) : (
           <EmptyStage />
         )}
-        <footer className="pt-1 pb-2 text-xs text-muted-foreground">
-          Dữ liệu: iCubWorld Transformations (Pasquale và cộng sự, 2019), CC BY 4.0.
-        </footer>
       </main>
       <Toaster position="top-right" offset={68} richColors closeButton />
     </div>

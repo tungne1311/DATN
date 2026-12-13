@@ -101,9 +101,9 @@ class DemoService:
             ok = top == expected
             note = ""
             if role == "cũ" and k == MODEL_KEYS[2] and not ok:
-                note = " (đã quên đồ cũ)"
+                note = " (đã quên đồ thuộc task cũ)"
             elif role == "mới" and k == MODEL_KEYS[0] and not ok:
                 note = " (chưa từng học đồ này)"
             parts.append(f"{MODEL_INFO[k][0]}: {self.recognizer.names.get(top, top)} {'✓' if ok else '✗'}{note}")
-        head = f"Video đồ {role}: " if role else "Video: "
+        head = ("Video đồ thuộc task cũ: " if role == "cũ" else f"Video đồ {role}: ") if role else "Video: "
         return head + " · ".join(parts)

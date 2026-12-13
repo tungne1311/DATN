@@ -18,9 +18,9 @@ export function SummaryCard({ result }: { result: AnalyzeResult }) {
       <Table className="text-[15px]">
         <TableHeader>
           <TableRow className="hover:bg-transparent">
-            <TableHead className="pl-5">Mô hình</TableHead>
-            <TableHead className="text-right">Độ tin cậy TB</TableHead>
-            <TableHead className="pr-5 text-right">Kết luận</TableHead>
+            <TableHead className="w-[340px] pl-5">Mô hình</TableHead>
+            <TableHead className="w-[150px] text-right">Độ tin cậy TB</TableHead>
+            <TableHead className="pr-5 pl-12">Kết luận</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -38,7 +38,7 @@ export function SummaryCard({ result }: { result: AnalyzeResult }) {
                 </div>
               </TableCell>
               <TableCell className="text-right tabular-nums">{pct(row.mean_conf)}</TableCell>
-              <TableCell className="pr-5 text-right">
+              <TableCell className="pr-5 pl-12">
                 <Verdict correct={row.correct} />
               </TableCell>
             </TableRow>

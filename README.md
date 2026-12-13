@@ -171,7 +171,7 @@ Kết quả (rút gọn):
               "labels": [82], "names": ["cốc 3"], "confidence": [0.91]}],
   "summary": [{"model": "Mô hình 1", "top_label": 82, "top_name": "cốc 3",
                "share": 1.0, "mean_conf": 0.88, "correct": true}],
-  "story": "Video đồ cũ: Mô hình 1: cốc 3 ✓ · Mô hình 2: cốc 3 ✓ · Mô hình 3: cốc 10 ✗ (đã quên đồ cũ)",
+  "story": "Video đồ thuộc task cũ: Mô hình 1: cốc 3 ✓ · Mô hình 2: cốc 3 ✓ · Mô hình 3: cốc 10 ✗ (đã quên đồ thuộc task cũ)",
   "elapsed_s": 3.2
 }
 ```

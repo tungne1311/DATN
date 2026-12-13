@@ -107,7 +107,7 @@ def test_analyze_sample_uses_its_boxes_and_label(client, bundle):
     assert d["frames"][1]["box"] == pytest.approx(meta["boxes"][2], abs=0.1)
     assert d["frames"][3]["box"] == pytest.approx(meta["boxes"][6], abs=0.1)
     assert all(isinstance(row["correct"], bool) for row in d["summary"])
-    assert d["story"].startswith("Video đồ cũ: Mô hình 1:")
+    assert d["story"].startswith("Video đồ thuộc task cũ: Mô hình 1:")
 
 
 def test_analyze_with_uploaded_boxes_and_expected(client, bundle):
