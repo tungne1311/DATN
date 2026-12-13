@@ -22,3 +22,4 @@ Dockerfile
 .gcloudignore
 deploy.sh
 *.md
+.git/

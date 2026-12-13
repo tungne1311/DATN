@@ -11,3 +11,4 @@ screenshots/
 bundle/samples/*.mp4
 bundle/fonts/
 web/.impeccable/
+.git/
