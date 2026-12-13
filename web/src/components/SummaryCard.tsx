@@ -1,6 +1,5 @@
 import { CheckCircle2Icon, CheckIcon, CircleHelpIcon, XCircleIcon, XIcon } from 'lucide-react'
 
-import { RoleTag } from '@/components/RoleTag'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { COLOR_BAD, COLOR_NEUTRAL, COLOR_OK, pct } from '@/lib/format'
 import type { AnalyzeResult } from '@/lib/types'
@@ -20,8 +19,6 @@ export function SummaryCard({ result }: { result: AnalyzeResult }) {
         <TableHeader>
           <TableRow className="hover:bg-transparent">
             <TableHead className="pl-5">Mô hình</TableHead>
-            <TableHead>Nhãn chiếm đa số</TableHead>
-            <TableHead className="text-right">Tỉ lệ khung</TableHead>
             <TableHead className="text-right">Độ tin cậy TB</TableHead>
             <TableHead className="pr-5 text-right">Kết luận</TableHead>
           </TableRow>
@@ -40,12 +37,6 @@ export function SummaryCard({ result }: { result: AnalyzeResult }) {
                   </div>
                 </div>
               </TableCell>
-              <TableCell>
-                <span className="inline-flex items-center gap-2">
-                  {row.top_name} <RoleTag role={row.top_role} />
-                </span>
-              </TableCell>
-              <TableCell className="text-right tabular-nums">{pct(row.share)}</TableCell>
               <TableCell className="text-right tabular-nums">{pct(row.mean_conf)}</TableCell>
               <TableCell className="pr-5 text-right">
                 <Verdict correct={row.correct} />

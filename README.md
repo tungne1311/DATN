@@ -20,7 +20,7 @@ Ví dụ với video mẫu `cap1_cu.mp4` (một chiếc cốc thuộc nhóm đ�
 - **Ba khung video phát đồng bộ.** Cả ba phát chính file bạn tải lên, lệch nhau không quá 0,1 giây. Hộp bao và nhãn được vẽ đè lên video: **xanh lá** là nhận đúng, **đỏ** là nhận sai, **xanh dương** là chưa chấm (video không phải video mẫu nên không biết đồ vật thật).
 - **Một thanh điều khiển chung:** phát/dừng, tua và đổi tốc độ cho cả ba video cùng lúc.
 - **Phím tắt:** `Space` để phát/dừng, `←` `→` để lùi/tiến từng khung.
-- **Bảng tổng kết:** nhãn chiếm đa số, tỉ lệ khung, độ tin cậy trung bình và kết luận đúng/sai của từng mô hình. Có thể tải toàn bộ kết quả dạng JSON.
+- **Bảng tổng kết:** độ tin cậy trung bình và kết luận đúng/sai của từng mô hình. Có thể tải toàn bộ kết quả dạng JSON.
 - Thiết kế cho máy chiếu 1920×1080 và laptop 1366×768.
 
 ## Video mẫu
