@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState, type DragEvent, type ReactNode } from 'react'
-import { FileJsonIcon, FilmIcon, Loader2Icon, ScanSearchIcon, XIcon } from 'lucide-react'
+import { FilmIcon, Loader2Icon, ScanSearchIcon, XIcon } from 'lucide-react'
 import { toast } from 'sonner'
 
-import { ObjectPicker } from '@/components/ObjectPicker'
 import { Button } from '@/components/ui/button'
 import { MAX_VIDEO_BYTES } from '@/lib/api'
 import { formatBytes } from '@/lib/format'
-import type { ObjectClass } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 const VIDEO_EXT = ['.mp4', '.webm', '.mov', '.m4v']
@@ -19,23 +17,19 @@ function extOf(name: string): string {
 export type Phase = { kind: 'idle' } | { kind: 'uploading'; progress: number } | { kind: 'analyzing'; since: number }
 
 interface Props {
-  classes: ObjectClass[]
-  classesLoading: boolean
   phase: Phase
   /** Đã có kết quả: thanh thu gọn, bỏ dòng gợi ý để nhường chỗ cho ba khung video. */
   compact?: boolean
-  onSubmit: (input: { video: File; boxes: File | null; expected: number | null }) => void
+  onSubmit: (video: File) => void
 }
 
-/** Thanh phiên làm việc: một hàng gồm video, hộp bao, đồ vật thật và nút Phân tích. Thả file vào đâu trên thanh cũng được. */
-export function UploadPanel({ classes, classesLoading, phase, compact, onSubmit }: Props) {
+/** Thanh phiên làm việc: ô video và nút Phân tích. Thả file vào đâu trên thanh cũng được. */
+export function UploadPanel({ phase, compact, onSubmit }: Props) {
   const [video, setVideo] = useState<File | null>(null)
-  const [boxes, setBoxes] = useState<File | null>(null)
-  const [expected, setExpected] = useState<number | null>(null)
   const [over, setOver] = useState(false)
   const busy = phase.kind !== 'idle'
 
-  async function accept(files: FileList | File[]) {
+  function accept(files: FileList | File[]) {
     for (const f of Array.from(files)) {
       const ext = extOf(f.name)
       if (VIDEO_EXT.includes(ext) || f.type.startsWith('video/')) {
@@ -46,19 +40,8 @@ export function UploadPanel({ classes, classesLoading, phase, compact, onSubmit 
           continue
         }
         setVideo(f)
-      } else if (ext === '.json' || f.type === 'application/json') {
-        try {
-          const data: unknown = JSON.parse(await f.text())
-          const list = Array.isArray(data) ? data : (data as { boxes?: unknown } | null)?.boxes
-          if (!Array.isArray(list)) throw new Error('thiếu "boxes"')
-          setBoxes(f)
-        } catch {
-          toast.error('File hộp bao không hợp lệ', {
-            description: 'Cần dạng {"boxes": [[x0, y0, x1, y1] hoặc null, …]}, mỗi khung một phần tử.',
-          })
-        }
       } else {
-        toast.error('Không nhận file này', { description: `${f.name}: chỉ nhận video mp4/webm/mov hoặc file JSON.` })
+        toast.error('Không nhận file này', { description: `${f.name}: chỉ nhận video mp4, webm hoặc mov.` })
       }
     }
   }
@@ -66,7 +49,7 @@ export function UploadPanel({ classes, classesLoading, phase, compact, onSubmit 
   function onDrop(e: DragEvent) {
     e.preventDefault()
     setOver(false)
-    if (!busy && e.dataTransfer.files.length) void accept(e.dataTransfer.files)
+    if (!busy && e.dataTransfer.files.length) accept(e.dataTransfer.files)
   }
 
   function submit() {
@@ -74,7 +57,7 @@ export function UploadPanel({ classes, classesLoading, phase, compact, onSubmit 
       toast.error('Chưa chọn video', { description: 'Bấm vào ô Video hoặc kéo thả file vào thanh này.' })
       return
     }
-    onSubmit({ video, boxes, expected })
+    onSubmit(video)
   }
 
   return (
@@ -88,7 +71,7 @@ export function UploadPanel({ classes, classesLoading, phase, compact, onSubmit 
         over && 'border-foreground/40 shadow-[0_0_0_4px_oklch(0.9_0.01_250)]',
       )}
     >
-      <div className="grid gap-x-3 gap-y-3 p-3 md:grid-cols-2 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,1.3fr)_auto] xl:items-end xl:p-4">
+      <div className="grid gap-x-3 gap-y-3 p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end xl:p-4">
         <Field label="Video" htmlFor="video-input">
           <FileSlot
             id="video-input"
@@ -102,24 +85,7 @@ export function UploadPanel({ classes, classesLoading, phase, compact, onSubmit 
             onClear={() => setVideo(null)}
           />
         </Field>
-        <Field label="Hộp bao" optional htmlFor="boxes-input">
-          <FileSlot
-            id="boxes-input"
-            icon={<FileJsonIcon />}
-            empty="File JSON hộp bao"
-            hint="không có: nhìn vùng giữa khung"
-            accept="application/json,.json"
-            file={boxes}
-            disabled={busy}
-            onFiles={accept}
-            onClear={() => setBoxes(null)}
-          />
-        </Field>
-        <Field label="Đồ vật thật trong video" optional htmlFor="object-picker">
-          <ObjectPicker classes={classes} value={expected} onChange={setExpected} disabled={busy}
-                        loading={classesLoading} />
-        </Field>
-        <div className="flex flex-col justify-end md:col-span-2 xl:col-span-1">
+        <div className="flex flex-col justify-end">
           <Button size="lg" className="h-11 min-w-40 px-5 text-[15px]" onClick={submit} disabled={busy || !video}>
             {busy ? <Loader2Icon className="animate-spin" /> : <ScanSearchIcon />}
             {busy ? 'Đang phân tích…' : 'Phân tích'}
@@ -131,12 +97,11 @@ export function UploadPanel({ classes, classesLoading, phase, compact, onSubmit 
   )
 }
 
-function Field({ label, optional, htmlFor, children }: { label: string; optional?: boolean; htmlFor: string; children: ReactNode }) {
+function Field({ label, htmlFor, children }: { label: string; htmlFor: string; children: ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
       <label htmlFor={htmlFor} className="text-[13px] font-medium text-foreground/80">
         {label}
-        {optional && <span className="ml-1 font-normal text-muted-foreground">(tùy chọn)</span>}
       </label>
       {children}
     </div>
@@ -156,8 +121,8 @@ function StatusLine({ phase, compact }: { phase: Phase; compact?: boolean }) {
     if (compact) return null
     return (
       <p className="border-t bg-muted/50 px-4 py-2 text-[13px] text-muted-foreground">
-        Video mẫu của đồ án (ví dụ <span className="font-medium text-foreground/80">cap1_cu.mp4</span>) tự lấy hộp bao
-        và đồ vật thật theo tên file.
+        Video mẫu của đồ án (ví dụ <span className="font-medium text-foreground/80">cap1_cu.mp4</span>) được chấm
+        đúng/sai tự động. Video khác chỉ hiện nhãn của ba mô hình, không chấm.
       </p>
     )
   }

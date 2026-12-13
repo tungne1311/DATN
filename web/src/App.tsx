@@ -17,7 +17,6 @@ interface Shown {
 
 export default function App() {
   const [classes, setClasses] = useState<ObjectClass[]>([])
-  const [classesLoading, setClassesLoading] = useState(true)
   const [phase, setPhase] = useState<Phase>({ kind: 'idle' })
   const [shown, setShown] = useState<Shown | null>(null)
   const resultsRef = useRef<HTMLDivElement>(null)
@@ -32,7 +31,6 @@ export default function App() {
     fetchClasses()
       .then(setClasses)
       .catch((e: Error) => toast.error('Không tải được danh sách đồ vật', { description: e.message }))
-      .finally(() => setClassesLoading(false))
   }, [])
 
   const roles = useMemo(() => new Map(classes.map((c) => [c.label, c.role])), [classes])
@@ -45,14 +43,14 @@ export default function App() {
     return () => URL.revokeObjectURL(url)
   }, [shown])
 
-  async function submit(input: { video: File; boxes: File | null; expected: number | null }) {
+  async function submit(video: File) {
     setPhase({ kind: 'uploading', progress: 0 })
     try {
-      const result = await analyzeVideo(input, (p) => {
+      const result = await analyzeVideo({ video, boxes: null, expected: null }, (p) => {
         if (p >= 1) setPhase((cur) => (cur.kind === 'analyzing' ? cur : { kind: 'analyzing', since: Date.now() }))
         else setPhase({ kind: 'uploading', progress: p })
       })
-      setShown({ result, src: URL.createObjectURL(input.video), fileName: input.video.name })
+      setShown({ result, src: URL.createObjectURL(video), fileName: video.name })
     } catch (e) {
       toast.error('Phân tích thất bại', { description: (e as Error).message })
     } finally {
@@ -64,7 +62,7 @@ export default function App() {
     <div className="min-h-screen bg-background">
       <AppBar />
       <main className="mx-auto flex max-w-[1880px] flex-col gap-4 px-4 py-4 sm:px-5 xl:gap-5 xl:px-8 xl:py-5">
-        <UploadPanel classes={classes} classesLoading={classesLoading} phase={phase} compact={!!shown} onSubmit={submit} />
+        <UploadPanel phase={phase} compact={!!shown} onSubmit={submit} />
         {shown ? (
           <div ref={resultsRef}>
             <Results key={shown.src} result={shown.result} src={shown.src} fileName={shown.fileName} roleOf={roleOf} />

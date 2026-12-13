@@ -1,6 +1,6 @@
 import { CheckCircle2Icon, CheckIcon, CircleHelpIcon, XCircleIcon, XIcon } from 'lucide-react'
 
-import { RoleTag } from '@/components/ObjectPicker'
+import { RoleTag } from '@/components/RoleTag'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { COLOR_BAD, COLOR_NEUTRAL, COLOR_OK, pct } from '@/lib/format'
 import type { AnalyzeResult } from '@/lib/types'

@@ -195,8 +195,7 @@ Gently rounded rectangles: 14px on lens cards, toolbar and summary; 10px on butt
 - **Lens card:** white panel, hairline border, 14px radius. Header (index square, model name, subtitle, verdict badge), dark stage, then the readout: live label row, confidence meter, history strip.
 
 ### Inputs / Fields
-- **File slots:** 44px, dashed hairline when empty, solid with file name and size once filled, a clear button at the right.
-- **Object picker:** a combobox with diacritic-insensitive search; same 44px height.
+- **Video slot:** the only field in the session toolbar. 44px, dashed hairline when empty, solid with file name and size once filled, a clear button at the right; the Analyse button sits at its right end.
 
 ### Navigation
 - **App bar:** 56px white bar with a bottom hairline. Mark, product name, divider, h1; a status pill (green dot for ready, red for unreachable) and an API link at the right.

@@ -3,7 +3,7 @@ import {
   ArrowLeftIcon, ArrowRightIcon, DownloadIcon, MaximizeIcon, MinimizeIcon, PauseIcon, PlayIcon, StepBackIcon, StepForwardIcon,
 } from 'lucide-react'
 
-import { RoleTag } from '@/components/ObjectPicker'
+import { RoleTag } from '@/components/RoleTag'
 import { SummaryCard } from '@/components/SummaryCard'
 import { VideoPanel } from '@/components/VideoPanel'
 import { Button } from '@/components/ui/button'

@@ -17,7 +17,7 @@ Ví dụ với video mẫu `cap1_cu.mp4` (một chiếc cốc thuộc nhóm đ�
 
 ## Giao diện làm được gì
 
-- **Ba khung video phát đồng bộ.** Cả ba phát chính file bạn tải lên, lệch nhau không quá 0,1 giây. Hộp bao và nhãn được vẽ đè lên video: **xanh lá** là nhận đúng, **đỏ** là nhận sai, **xanh dương** là chưa chấm (chưa chọn đồ vật thật).
+- **Ba khung video phát đồng bộ.** Cả ba phát chính file bạn tải lên, lệch nhau không quá 0,1 giây. Hộp bao và nhãn được vẽ đè lên video: **xanh lá** là nhận đúng, **đỏ** là nhận sai, **xanh dương** là chưa chấm (video không phải video mẫu nên không biết đồ vật thật).
 - **Dải lịch sử nhãn.** Mỗi mô hình có một dải màu, mỗi ô là một khung hình. Rê chuột lên một dải thì cả ba dải cùng hiện vị trí đó; bấm vào thì cả ba video cùng tua tới khung đó.
 - **Phím tắt:** `Space` để phát/dừng, `←` `→` để lùi/tiến từng khung.
 - **Bảng tổng kết:** nhãn chiếm đa số, tỉ lệ khung, độ tin cậy trung bình và kết luận đúng/sai của từng mô hình. Có thể tải toàn bộ kết quả dạng JSON.
@@ -32,7 +32,7 @@ Thư mục [`bundle/samples/`](bundle/samples/) có 12 video thuộc 3 bộ (`ca
 - `*_full.mp4`: bản dài hơn của cùng video.
 - File `.json` cùng tên: hộp bao của từng khung.
 
-Khi tải lên một video mẫu, server nhận ra tên file và tự lấy hộp bao cùng đồ vật thật, không cần chọn thêm gì. Với video của riêng bạn, có thể kèm file hộp bao (xem [API](#api)) và chọn đồ vật thật để chấm đúng/sai.
+Giao diện chỉ cần chọn video. Với video mẫu, server nhận ra tên file và tự lấy hộp bao cùng đồ vật thật, nên kết quả được chấm đúng/sai. Video khác được phân tích với vùng giữa khung và chỉ hiện nhãn, không chấm; nếu cần, có thể gửi kèm hộp bao và đồ vật thật qua [API](#api).
 
 ## Cách hoạt động
 

@@ -3,7 +3,7 @@ import { CheckCircle2Icon, CircleHelpIcon, XCircleIcon } from 'lucide-react'
 
 import { LensHeader } from '@/components/EmptyStage'
 import { LabelStrip } from '@/components/LabelStrip'
-import { RoleTag } from '@/components/ObjectPicker'
+import { RoleTag } from '@/components/RoleTag'
 import { colorOf, frameIndexAt, pct, verdictOf, type Verdict } from '@/lib/format'
 import type { FrameInfo, ModelResult, Role, SummaryRow } from '@/lib/types'
 import { cn } from '@/lib/utils'

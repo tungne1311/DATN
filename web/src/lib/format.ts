@@ -38,10 +38,6 @@ export function formatBytes(n: number): string {
   return `${(n / (1024 * 1024)).toFixed(1).replace('.', ',')} MB`
 }
 
-/** Bỏ dấu tiếng Việt để tìm kiếm: "Cốc thủy tinh" -> "coc thuy tinh". */
-export function fold(s: string): string {
-  return s.normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase()
-}
 
 /** Khung đã phân tích đang hiển thị ở thời điểm `time`: khung cuối cùng có t ≤ time. */
 export function frameIndexAt(frames: FrameInfo[], time: number): number {
