@@ -187,7 +187,7 @@ Gently rounded rectangles: 14px on lens cards, toolbar and summary; 10px on butt
 
 ### Chips
 - **Verdict badge:** pill, verdict colour at 10% fill with a 25% border and a deeper text shade, a lucide circle icon at the left.
-- **Role chip:** pill with a hairline border, a 6px amber or teal dot and the words "đồ thuộc task cũ" / "đồ mới".
+- **Role chip:** pill with a hairline border, a 6px amber or teal dot and the words "đồ thuộc task cũ" / "đồ thuộc task mới".
 
 ### Cards / Containers
 - **Lens card:** white panel, hairline border, 14px radius. Header (index square, model name, subtitle, verdict badge), dark stage, then the readout: live label row and confidence meter.

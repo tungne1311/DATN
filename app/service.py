@@ -10,7 +10,7 @@ from .video import VideoResult, analyze, majority, parse_boxes, read_video
 
 # Tên hiển thị của từng mô hình trên giao diện.
 MODEL_INFO = {
-    MODEL_KEYS[0]: ("Mô hình 1", "trước khi học đồ mới"),
+    MODEL_KEYS[0]: ("Mô hình 1", "trước khi học đồ thuộc task mới"),
     MODEL_KEYS[1]: ("Mô hình 2", "phương pháp của nhóm"),
     MODEL_KEYS[2]: ("Mô hình 3", "fine-tune thông thường"),
 }
@@ -105,5 +105,5 @@ class DemoService:
             elif role == "mới" and k == MODEL_KEYS[0] and not ok:
                 note = " (chưa từng học đồ này)"
             parts.append(f"{MODEL_INFO[k][0]}: {self.recognizer.names.get(top, top)} {'✓' if ok else '✗'}{note}")
-        head = ("Video đồ thuộc task cũ: " if role == "cũ" else f"Video đồ {role}: ") if role else "Video: "
+        head = f"Video đồ thuộc task {role}: " if role else "Video: "
         return head + " · ".join(parts)
