@@ -3,9 +3,6 @@ import type { FrameInfo } from './types'
 export const COLOR_OK = '#1e9e57'
 export const COLOR_BAD = '#d64541'
 export const COLOR_NEUTRAL = '#257de0'
-/** Ô trên dải lịch sử khi không biết đồ vật thật và nhãn khác nhãn chiếm đa số. */
-export const COLOR_NEUTRAL_ALT = '#9cc3f0'
-
 export type Verdict = 'ok' | 'bad' | 'unknown'
 
 export function verdictOf(label: number, expected: number | null): Verdict {

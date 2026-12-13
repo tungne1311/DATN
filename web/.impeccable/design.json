@@ -1,48 +1,201 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-12-10T12:30:00+07:00",
-  "title": "Design System: Demo EFCIL",
+  "title": "Design System: Demo DATN",
   "extensions": {
     "colorMeta": {
-      "ground": { "role": "neutral", "displayName": "Cool Ground", "canonical": "oklch(0.975 0.003 250)", "tonalRamp": ["oklch(0.2 0.006 250)", "oklch(0.32 0.006 250)", "oklch(0.45 0.006 250)", "oklch(0.58 0.005 250)", "oklch(0.7 0.004 250)", "oklch(0.82 0.004 250)", "oklch(0.92 0.003 250)", "oklch(0.975 0.003 250)"] },
-      "panel": { "role": "neutral", "displayName": "White Panel", "canonical": "oklch(1 0 0)" },
-      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "oklch(0.2 0.012 255)" },
-      "primary": { "role": "primary", "displayName": "Bench Ink", "canonical": "oklch(0.22 0.014 255)", "tonalRamp": ["oklch(0.15 0.012 255)", "oklch(0.22 0.014 255)", "oklch(0.33 0.014 255)", "oklch(0.45 0.014 255)", "oklch(0.58 0.012 255)", "oklch(0.72 0.01 255)", "oklch(0.86 0.006 255)", "oklch(0.95 0.004 255)"] },
-      "primary-foreground": { "role": "neutral", "displayName": "Near White", "canonical": "oklch(0.985 0.002 250)" },
-      "muted": { "role": "neutral", "displayName": "Muted Fill", "canonical": "oklch(0.955 0.004 250)" },
-      "muted-foreground": { "role": "neutral", "displayName": "Quiet Ink", "canonical": "oklch(0.48 0.014 255)" },
-      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "oklch(0.905 0.006 250)" },
-      "input-stroke": { "role": "neutral", "displayName": "Field Stroke", "canonical": "oklch(0.88 0.008 250)" },
-      "stage": { "role": "neutral", "displayName": "Stage", "canonical": "oklch(0.17 0.008 255)" },
-      "verdict-ok": { "role": "secondary", "displayName": "Verdict Green", "canonical": "#1e9e57", "tonalRamp": ["#0b3d21", "#115a31", "#157a43", "#1e9e57", "#4cb87c", "#86d2a6", "#c2ead2", "#e9f7ef"] },
-      "verdict-bad": { "role": "secondary", "displayName": "Verdict Red", "canonical": "#d64541", "tonalRamp": ["#4f1514", "#7a201e", "#b3322e", "#d64541", "#e2726f", "#eda3a1", "#f6d1d0", "#fcefee"] },
-      "verdict-unknown": { "role": "tertiary", "displayName": "Verdict Blue", "canonical": "#257de0", "tonalRamp": ["#0d2b4f", "#154578", "#1d64b5", "#257de0", "#5c9de8", "#9cc3f0", "#cfe1f8", "#edf4fd"] },
-      "verdict-unknown-alt": { "role": "tertiary", "displayName": "Verdict Blue Alternate", "canonical": "#9cc3f0" },
-      "role-old": { "role": "tertiary", "displayName": "Old Object Amber", "canonical": "#d97706" },
-      "role-new": { "role": "tertiary", "displayName": "New Object Teal", "canonical": "#0d9488" }
+      "ground": {
+        "role": "neutral",
+        "displayName": "Cool Ground",
+        "canonical": "oklch(0.975 0.003 250)",
+        "tonalRamp": [
+          "oklch(0.2 0.006 250)",
+          "oklch(0.32 0.006 250)",
+          "oklch(0.45 0.006 250)",
+          "oklch(0.58 0.005 250)",
+          "oklch(0.7 0.004 250)",
+          "oklch(0.82 0.004 250)",
+          "oklch(0.92 0.003 250)",
+          "oklch(0.975 0.003 250)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "White Panel",
+        "canonical": "oklch(1 0 0)"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(0.2 0.012 255)"
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Bench Ink",
+        "canonical": "oklch(0.22 0.014 255)",
+        "tonalRamp": [
+          "oklch(0.15 0.012 255)",
+          "oklch(0.22 0.014 255)",
+          "oklch(0.33 0.014 255)",
+          "oklch(0.45 0.014 255)",
+          "oklch(0.58 0.012 255)",
+          "oklch(0.72 0.01 255)",
+          "oklch(0.86 0.006 255)",
+          "oklch(0.95 0.004 255)"
+        ]
+      },
+      "primary-foreground": {
+        "role": "neutral",
+        "displayName": "Near White",
+        "canonical": "oklch(0.985 0.002 250)"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Fill",
+        "canonical": "oklch(0.955 0.004 250)"
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Quiet Ink",
+        "canonical": "oklch(0.48 0.014 255)"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(0.905 0.006 250)"
+      },
+      "input-stroke": {
+        "role": "neutral",
+        "displayName": "Field Stroke",
+        "canonical": "oklch(0.88 0.008 250)"
+      },
+      "stage": {
+        "role": "neutral",
+        "displayName": "Stage",
+        "canonical": "oklch(0.17 0.008 255)"
+      },
+      "verdict-ok": {
+        "role": "secondary",
+        "displayName": "Verdict Green",
+        "canonical": "#1e9e57",
+        "tonalRamp": [
+          "#0b3d21",
+          "#115a31",
+          "#157a43",
+          "#1e9e57",
+          "#4cb87c",
+          "#86d2a6",
+          "#c2ead2",
+          "#e9f7ef"
+        ]
+      },
+      "verdict-bad": {
+        "role": "secondary",
+        "displayName": "Verdict Red",
+        "canonical": "#d64541",
+        "tonalRamp": [
+          "#4f1514",
+          "#7a201e",
+          "#b3322e",
+          "#d64541",
+          "#e2726f",
+          "#eda3a1",
+          "#f6d1d0",
+          "#fcefee"
+        ]
+      },
+      "verdict-unknown": {
+        "role": "tertiary",
+        "displayName": "Verdict Blue",
+        "canonical": "#257de0",
+        "tonalRamp": [
+          "#0d2b4f",
+          "#154578",
+          "#1d64b5",
+          "#257de0",
+          "#5c9de8",
+          "#9cc3f0",
+          "#cfe1f8",
+          "#edf4fd"
+        ]
+      },
+      "role-old": {
+        "role": "tertiary",
+        "displayName": "Old Object Amber",
+        "canonical": "#d97706"
+      },
+      "role-new": {
+        "role": "tertiary",
+        "displayName": "New Object Teal",
+        "canonical": "#0d9488"
+      }
     },
     "typographyMeta": {
-      "live-label": { "displayName": "Live label", "purpose": "The model's current answer under each video; read from the back of the room." },
-      "page-title": { "displayName": "Page title", "purpose": "The h1 in the app bar." },
-      "title": { "displayName": "Title", "purpose": "Lens names and section headings." },
-      "body": { "displayName": "Body", "purpose": "Controls and field text." },
-      "table": { "displayName": "Table", "purpose": "Summary table and story line, tabular figures." },
-      "meta": { "displayName": "Meta", "purpose": "Subtitles, file meta, helper lines." },
-      "label": { "displayName": "Label", "purpose": "Field labels, chips, tooltips, keyboard hints." }
+      "live-label": {
+        "displayName": "Live label",
+        "purpose": "The model's current answer under each video; read from the back of the room."
+      },
+      "page-title": {
+        "displayName": "Page title",
+        "purpose": "The h1 in the app bar."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Lens names and section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Controls and field text."
+      },
+      "table": {
+        "displayName": "Table",
+        "purpose": "Summary table and story line, tabular figures."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Subtitles, file meta, helper lines."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, chips, tooltips, keyboard hints."
+      }
     },
     "shadows": [
-      { "name": "transport-float", "value": "0 10px 30px -12px rgb(15 23 42 / 0.35), 0 2px 6px -2px rgb(15 23 42 / 0.12)", "purpose": "The sticky transport bar only; it carries no border." },
-      { "name": "tooltip", "value": "0 6px 16px -6px rgb(0 0 0 / 0.4)", "purpose": "Label-strip tooltip on the ink fill." }
+      {
+        "name": "transport-float",
+        "value": "0 10px 30px -12px rgb(15 23 42 / 0.35), 0 2px 6px -2px rgb(15 23 42 / 0.12)",
+        "purpose": "The sticky transport bar only; it carries no border."
+      }
     ],
     "motion": [
-      { "name": "playhead", "value": "none (follows video currentTime every frame)", "purpose": "Strip cursor and canvas overlay track playback directly; no easing." },
-      { "name": "reduced-motion", "value": "durations forced to 0.01ms", "purpose": "prefers-reduced-motion disables animation and transitions." }
+      {
+        "name": "playhead",
+        "value": "none (follows video currentTime every frame)",
+        "purpose": "The canvas overlay and live label track playback directly; no easing."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations forced to 0.01ms",
+        "purpose": "prefers-reduced-motion disables animation and transitions."
+      }
     ],
     "breakpoints": [
-      { "name": "sm", "value": "640px" },
-      { "name": "lg", "value": "1024px" },
-      { "name": "xl", "value": "1280px" },
-      { "name": "short-screen", "value": "innerHeight < 960px (auto-scroll lenses into view after analysis)" }
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "short-screen",
+        "value": "innerHeight < 960px (auto-scroll lenses into view after analysis)"
+      }
     ]
   },
   "components": [
@@ -73,8 +226,8 @@
     {
       "name": "App Bar",
       "kind": "nav",
-      "description": "56px white bar: mark, product name, h1, status pill, API link.",
-      "html": "<header class=\"ds-bar\"><span class=\"ds-mark\"></span><b>Demo EFCIL</b><i class=\"ds-div\"></i><h1>Robot học thêm đồ vật mới mà không giữ ảnh cũ</h1><span class=\"ds-status\"><i></i>Sẵn sàng · CPU · 200 đồ vật</span></header>",
+      "description": "56px white bar: mark, product name, h1, API link.",
+      "html": "<header class=\"ds-bar\"><span class=\"ds-mark\"></span><b>Demo DATN</b><i class=\"ds-div\"></i><h1>Robot học thêm đồ vật mới mà không giữ ảnh cũ</h1></header>",
       "css": ".ds-bar { display: flex; align-items: center; gap: 16px; height: 56px; padding: 0 32px; background: oklch(1 0 0); border-bottom: 1px solid oklch(0.905 0.006 250); font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: oklch(0.2 0.012 255); } .ds-bar b { font-size: 14px; font-weight: 600; } .ds-mark { width: 28px; height: 28px; border-radius: 7px; background: oklch(0.22 0.014 255); } .ds-div { width: 1px; height: 20px; background: oklch(0.905 0.006 250); } .ds-bar h1 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; } .ds-status { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border: 1px solid oklch(0.905 0.006 250); border-radius: 9999px; font-size: 12px; font-weight: 500; color: oklch(0.48 0.014 255); } .ds-status i { width: 6px; height: 6px; border-radius: 9999px; background: #1e9e57; }"
     },
     {
@@ -97,9 +250,9 @@
       "name": "Lens Card",
       "kind": "card",
       "refersTo": "lens-card",
-      "description": "One model: header, dark stage, live label, meter, history strip.",
-      "html": "<article class=\"ds-lens\"><header><span class=\"ds-idx\">2</span><div><b>Mô hình 2</b><small>phương pháp của nhóm</small></div></header><div class=\"ds-stage\"></div><div class=\"ds-read\"><span class=\"ds-live\">cốc 3</span><span class=\"ds-pct\">83%</span></div><div class=\"ds-meter\"><i style=\"width:83%\"></i></div><div class=\"ds-strip\"></div></article>",
-      "css": ".ds-lens { width: 360px; overflow: hidden; border: 1px solid oklch(0.905 0.006 250); border-radius: 14px; background: oklch(1 0 0); font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: oklch(0.2 0.012 255); } .ds-lens header { display: flex; gap: 12px; align-items: center; padding: 12px 16px; } .ds-idx { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: oklch(0.22 0.014 255); color: #fff; font-size: 12px; font-weight: 600; } .ds-lens b { display: block; font-size: 16px; } .ds-lens small { font-size: 13px; color: oklch(0.48 0.014 255); } .ds-stage { aspect-ratio: 4 / 3; background: oklch(0.17 0.008 255); } .ds-read { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 16px 6px; color: #1e9e57; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-live { font-size: 24px; } .ds-pct { font-size: 22px; } .ds-meter { margin: 0 16px; height: 4px; border-radius: 9999px; background: oklch(0.955 0.004 250); } .ds-meter i { display: block; height: 100%; border-radius: 9999px; background: #1e9e57; } .ds-strip { margin: 12px 16px 16px; height: 24px; border-radius: 3px; background: repeating-linear-gradient(90deg, #1e9e57 0 6px, #fff 6px 7px); }"
+      "description": "One model: header, dark stage, live label, confidence meter.",
+      "html": "<article class=\"ds-lens\"><header><span class=\"ds-idx\">2</span><div><b>Mô hình 2</b><small>phương pháp của nhóm</small></div></header><div class=\"ds-stage\"></div><div class=\"ds-read\"><span class=\"ds-live\">cốc 3</span><span class=\"ds-pct\">83%</span></div><div class=\"ds-meter\"><i style=\"width:83%\"></i></div></article>",
+      "css": ".ds-lens { width: 360px; overflow: hidden; border: 1px solid oklch(0.905 0.006 250); border-radius: 14px; background: oklch(1 0 0); font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: oklch(0.2 0.012 255); } .ds-lens header { display: flex; gap: 12px; align-items: center; padding: 12px 16px; } .ds-idx { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: oklch(0.22 0.014 255); color: #fff; font-size: 12px; font-weight: 600; } .ds-lens b { display: block; font-size: 16px; } .ds-lens small { font-size: 13px; color: oklch(0.48 0.014 255); } .ds-stage { aspect-ratio: 4 / 3; background: oklch(0.17 0.008 255); } .ds-read { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 16px 6px; color: #1e9e57; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-live { font-size: 24px; } .ds-pct { font-size: 22px; } .ds-meter { margin: 0 16px; height: 4px; border-radius: 9999px; background: oklch(0.955 0.004 250); } .ds-meter i { display: block; height: 100%; border-radius: 9999px; background: #1e9e57; }"
     }
   ],
   "narrative": {
@@ -113,11 +266,31 @@
       "Lucide icons only; check and cross marks are drawn, never typed."
     ],
     "rules": [
-      { "name": "The Verdict-Only Colour Rule", "body": "Green, red and blue mean right, wrong and unjudged. Nothing decorative may use them, and nothing else on screen is saturated except the two role dots.", "section": "colors" },
-      { "name": "The Role Dot Rule", "body": "Old versus new object is a small dot chip (amber for old, teal for new), never a filled badge, so it never competes with the verdict.", "section": "colors" },
-      { "name": "The Tabular Figures Rule", "body": "Every percentage, clock and frame counter uses tabular figures so numbers do not jitter while the video plays.", "section": "typography" },
-      { "name": "The No Eyebrow Rule", "body": "Headings stand alone; no small uppercase kicker sits above them.", "section": "typography" },
-      { "name": "The One Elevation Rule", "body": "A surface uses a border or a shadow, never both. No glass, no blur, no gradients.", "section": "elevation" }
+      {
+        "name": "The Verdict-Only Colour Rule",
+        "body": "Green, red and blue mean right, wrong and unjudged. Nothing decorative may use them, and nothing else on screen is saturated except the two role dots.",
+        "section": "colors"
+      },
+      {
+        "name": "The Role Dot Rule",
+        "body": "Old versus new object is a small dot chip (amber for old, teal for new), never a filled badge, so it never competes with the verdict.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every percentage, clock and frame counter uses tabular figures so numbers do not jitter while the video plays.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Eyebrow Rule",
+        "body": "Headings stand alone; no small uppercase kicker sits above them.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Elevation Rule",
+        "body": "A surface uses a border or a shadow, never both. No glass, no blur, no gradients.",
+        "section": "elevation"
+      }
     ],
     "dos": [
       "Do keep verdict colour (#1e9e57 / #d64541 / #257de0) for verdicts only.",

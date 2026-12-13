@@ -9,7 +9,7 @@ Kiểm tra:
   1. tải video lên, chờ kết quả;
   2. canvas của cả 3 khung có vẽ hộp bao;
   3. ba video phát đồng bộ (lệch nhau < 0,1 giây);
-  4. bấm vào dải lịch sử nhãn thì tua tới đúng khung; phím → tiến một khung;
+  4. bấm thanh tua thì cả 3 video tua cùng lúc; phím → tiến đúng một khung;
   5. chụp màn hình ở 1920×1080 và 1366×768 (lưu ở screenshots/);
   6. video không có hộp bao: hiện ghi chú và vẫn vẽ hộp (nét đứt).
 
@@ -118,24 +118,25 @@ def main() -> None:
         check(max(ts) - min(ts) < 0.01 and all(v.evaluate("v => v.paused") for v in page.locator("video").all()),
               "dừng: cả 3 video dừng cùng một thời điểm")
 
-        print("4. Tua bằng dải lịch sử nhãn và phím →")
-        strip = page.locator("[data-strip]").nth(1)
-        box = strip.bounding_box()
-        target = int(n * 0.7)
-        strip.click(position={"x": (target + 0.5) / n * box["width"], "y": box["height"] / 2})
+        print("4. Tua bằng thanh tua và phím →")
+        def frame_at(t: float) -> int:
+            return max(i for i, f in enumerate(frames) if f["t"] <= t + 1e-3)
+        track = page.locator('[data-controls] [data-slot="slider"]')
+        box = track.bounding_box()
+        track.click(position={"x": 0.7 * box["width"], "y": box["height"] / 2})
         page.wait_for_timeout(400)
         ts = video_times(page)
-        dt = 1 / api["fps"]
-        check(all(frames[target]["t"] - 1e-3 <= t < frames[target]["t"] + dt for t in ts),
-              f"bấm ô {target + 1}/{n} -> t = {ts[0]:.3f} s (khung bắt đầu ở {frames[target]['t']:.3f} s)")
-        check(strip.get_attribute("aria-valuenow") == str(target + 1), "con trỏ dải lịch sử ở đúng ô")
-        page.mouse.move(box["x"] + 10, box["y"] + box["height"] + 200)        # rời dải để focus không ở đó
+        dur = page.locator("video").first.evaluate("v => v.duration")
+        check(max(ts) - min(ts) < 0.01 and abs(ts[0] - 0.7 * dur) < 0.3,
+              f"bấm 70% thanh tua -> cả 3 video ở t = {ts[0]:.2f} s (thời lượng {dur:.2f} s)")
+        page.evaluate("() => document.activeElement && document.activeElement.blur()")
+        before = frame_at(video_times(page)[0])
         page.keyboard.press("ArrowRight")
         page.wait_for_timeout(400)
-        check(strip.get_attribute("aria-valuenow") == str(target + 2), "phím → tiến đúng một khung")
-        strip.hover(position={"x": 0.2 * box["width"], "y": box["height"] / 2})
-        check(page.get_by_role("tooltip").first.is_visible(), "di chuột vào ô hiện tooltip")
-        page.screenshot(path=str(out / "1920x1080_tooltip.png"))
+        ts = video_times(page)
+        check(max(ts) - min(ts) < 0.01 and frame_at(ts[0]) == before + 1,
+              f"phím → tiến đúng một khung ({before + 1} -> {frame_at(ts[0]) + 1})")
+        check(page.locator("[data-strip]").count() == 0, "không còn dải lịch sử nhãn")
         page.mouse.move(5, 5)
 
         print("5. Ảnh chụp màn hình")

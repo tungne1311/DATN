@@ -18,7 +18,7 @@ Ví dụ với video mẫu `cap1_cu.mp4` (một chiếc cốc thuộc nhóm đ�
 ## Giao diện làm được gì
 
 - **Ba khung video phát đồng bộ.** Cả ba phát chính file bạn tải lên, lệch nhau không quá 0,1 giây. Hộp bao và nhãn được vẽ đè lên video: **xanh lá** là nhận đúng, **đỏ** là nhận sai, **xanh dương** là chưa chấm (video không phải video mẫu nên không biết đồ vật thật).
-- **Dải lịch sử nhãn.** Mỗi mô hình có một dải màu, mỗi ô là một khung hình. Rê chuột lên một dải thì cả ba dải cùng hiện vị trí đó; bấm vào thì cả ba video cùng tua tới khung đó.
+- **Một thanh điều khiển chung:** phát/dừng, tua và đổi tốc độ cho cả ba video cùng lúc.
 - **Phím tắt:** `Space` để phát/dừng, `←` `→` để lùi/tiến từng khung.
 - **Bảng tổng kết:** nhãn chiếm đa số, tỉ lệ khung, độ tin cậy trung bình và kết luận đúng/sai của từng mô hình. Có thể tải toàn bộ kết quả dạng JSON.
 - Thiết kế cho máy chiếu 1920×1080 và laptop 1366×768.
@@ -110,7 +110,7 @@ python scripts/e2e_check.py --url https://<link-cloud-run>   # chạy trên bả
 1. tải video mẫu lên và chờ kết quả;
 2. kiểm tra hộp bao đã được vẽ trên cả ba khung;
 3. kiểm tra ba video phát đồng bộ;
-4. thử tua bằng dải lịch sử và phím mũi tên;
+4. thử tua bằng thanh tua và phím mũi tên;
 5. chụp màn hình 1920×1080 và 1366×768 vào `screenshots/`;
 6. thử một video không có hộp bao.
 
@@ -198,7 +198,7 @@ DATN/
 │   ├── api.py            # các endpoint /api
 │   └── main.py           # tạo app, phục vụ giao diện đã build
 ├── web/                  # frontend React
-│   ├── src/components/   # UploadPanel, VideoPanel, LabelStrip, Results, SummaryCard, ...
+│   ├── src/components/   # UploadPanel, VideoPanel, Results, SummaryCard, ...
 │   ├── src/lib/          # gọi API, kiểu dữ liệu, định dạng
 │   └── DESIGN.md         # hệ thiết kế giao diện
 ├── bundle/               # mô hình (models/), video mẫu (samples/), meta.json

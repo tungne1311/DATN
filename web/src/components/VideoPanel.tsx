@@ -2,7 +2,6 @@ import { memo, useCallback, useEffect, useRef } from 'react'
 import { CheckCircle2Icon, CircleHelpIcon, XCircleIcon } from 'lucide-react'
 
 import { LensHeader } from '@/components/EmptyStage'
-import { LabelStrip } from '@/components/LabelStrip'
 import { RoleTag } from '@/components/RoleTag'
 import { colorOf, frameIndexAt, pct, verdictOf, type Verdict } from '@/lib/format'
 import type { FrameInfo, ModelResult, Role, SummaryRow } from '@/lib/types'
@@ -20,12 +19,8 @@ interface Props {
   src: string
   /** Chỉ số khung đã phân tích đang hiển thị (theo video chính). */
   frameIndex: number
-  /** Khung đang được trỏ chuột trên bất kỳ dải lịch sử nào (dùng chung cho cả ba khung). */
-  hoverIndex: number | null
-  onHoverFrame: (i: number | null) => void
   /** Báo cho bộ điều khiển chung biết phần tử <video> (callback phải ổn định). */
   registerVideo: (el: HTMLVideoElement | null) => void
-  onSeekFrame: (i: number) => void
 }
 
 function labelText(model: ModelResult, i: number, expected: number | null): { text: string; color: string; verdict: Verdict } {
@@ -69,8 +64,8 @@ const VERDICT_ICON: Record<Verdict, typeof CheckCircle2Icon> = {
 /** Một khung của một mô hình: video + canvas vẽ hộp bao, nhãn lớn, độ tin cậy, dải lịch sử. */
 export const VideoPanel = memo(function VideoPanel(props: Props) {
   const {
-    index, model, summary, frames, frameSize, hasBoxes, expected, roleOf, src, frameIndex, hoverIndex,
-    onHoverFrame, registerVideo, onSeekFrame,
+    index, model, summary, frames, frameSize, hasBoxes, expected, roleOf, src, frameIndex,
+    registerVideo,
   } = props
   const video = useRef<HTMLVideoElement | null>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -205,8 +200,6 @@ export const VideoPanel = memo(function VideoPanel(props: Props) {
           <div className="h-full rounded-full transition-[width] duration-200 ease-out"
                style={{ width: `${Math.round(conf * 100)}%`, background: color }} />
         </div>
-        <LabelStrip model={model} frames={frames} expected={expected} index={frameIndex} hoverIndex={hoverIndex}
-                    onHoverFrame={onHoverFrame} onSeekFrame={onSeekFrame} />
       </div>
     </article>
   )

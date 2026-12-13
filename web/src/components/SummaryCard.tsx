@@ -10,11 +10,6 @@ export function SummaryCard({ result }: { result: AnalyzeResult }) {
     <section className="overflow-hidden rounded-xl border bg-card" data-summary aria-labelledby="summary-title">
       <header className="flex flex-wrap items-baseline justify-between gap-2 border-b px-5 py-3.5">
         <h2 id="summary-title" className="text-base font-semibold xl:text-lg">Tổng kết cả video</h2>
-        <p className="text-[13px] text-muted-foreground">
-          {result.expected == null
-            ? 'Chưa chọn đồ vật thật nên không chấm đúng/sai.'
-            : 'Nhãn chiếm đa số của mỗi mô hình so với đồ vật thật.'}
-        </p>
       </header>
       {result.story && (
         <p className="border-b bg-muted/40 px-5 py-3 text-[15px] leading-relaxed font-medium xl:text-base" data-story>
@@ -59,10 +54,6 @@ export function SummaryCard({ result }: { result: AnalyzeResult }) {
           ))}
         </TableBody>
       </Table>
-      <p className="border-t px-5 py-3 text-[13px] leading-relaxed text-muted-foreground">
-        Nhãn ở mỗi khung được bỏ phiếu trong cửa sổ khoảng 1 giây. Độ tin cậy là xác suất đã hiệu chỉnh nhiệt độ của
-        từng mô hình, làm mượt trong cùng cửa sổ đó.
-      </p>
     </section>
   )
 }

@@ -1,5 +1,5 @@
 ---
-name: Demo EFCIL
+name: Demo DATN
 description: Three continual-learning models judge the same video, side by side, for a projected thesis defense.
 colors:
   ground: "oklch(0.975 0.003 250)"
@@ -15,7 +15,6 @@ colors:
   verdict-ok: "#1e9e57"
   verdict-bad: "#d64541"
   verdict-unknown: "#257de0"
-  verdict-unknown-alt: "#9cc3f0"
   role-old: "#d97706"
   role-new: "#0d9488"
 typography:
@@ -94,7 +93,7 @@ components:
     rounded: "{rounded.pill}"
 ---
 
-# Design System: Demo EFCIL
+# Design System: Demo DATN
 
 ## Overview
 
@@ -127,9 +126,9 @@ A cool grey-blue neutral family (hue 250–255, chroma under 0.015) with three v
 - **Stage** (stage): the video well and the empty-lens placeholder.
 
 ### Verdict
-- **Verdict Green** (verdict-ok): correct label, in the box, tag, live label, meter, strip cells and badge.
+- **Verdict Green** (verdict-ok): correct label, in the box, tag, live label, meter and badge.
 - **Verdict Red** (verdict-bad): wrong label, same places.
-- **Verdict Blue** (verdict-unknown, verdict-unknown-alt): no true object chosen; the alt shade alternates strip runs so label changes stay visible.
+- **Verdict Blue** (verdict-unknown): the true object is unknown (not a sample video), so nothing is judged.
 
 ### Named Rules
 **The Verdict-Only Colour Rule.** Green, red and blue mean right, wrong and unjudged. Nothing decorative may use them, and nothing else on screen is saturated except the two role dots.
@@ -160,7 +159,7 @@ A cool grey-blue neutral family (hue 250–255, chroma under 0.015) with three v
 
 A single screen capped at 1880px, with 32px side padding at xl (20px at sm, 16px on phones) and a 20px rhythm between blocks (16px below xl). Order is fixed: app bar (56px, sticky) → session toolbar → results header → three equal lens columns → sticky transport → summary.
 
-The three lenses sit in a three-column grid from 1024px up and stack below. Lens order and colour never change. At 1920×1080 the lenses, strips and transport fit in one viewport. On screens shorter than 960px the page scrolls the lens grid to the top (68px clearance for the app bar) once a result arrives, so the lenses and transport share the viewport. The toolbar's helper line is hidden once a result exists.
+The three lenses sit in a three-column grid from 1024px up and stack below. Lens order and colour never change. At 1920×1080 the lenses and transport fit in one viewport. On screens shorter than 960px the page scrolls the lens grid to the top (68px clearance for the app bar) once a result arrives, so the lenses and transport share the viewport. The toolbar's helper line is hidden once a result exists.
 
 On phones the app bar drops the product name and lets the h1 wrap to two lines.
 
@@ -170,14 +169,13 @@ Flat by default. Panels separate from the ground by a hairline border alone, nev
 
 ### Shadow Vocabulary
 - **Transport float** (`0 10px 30px -12px rgb(15 23 42 / 0.35), 0 2px 6px -2px rgb(15 23 42 / 0.12)`): the sticky transport bar only.
-- **Tooltip** (`0 6px 16px -6px rgb(0 0 0 / 0.4)`): the label-strip tooltip.
 
 ### Named Rules
 **The One Elevation Rule.** A surface uses a border or a shadow, never both. No glass, no blur, no gradients.
 
 ## Shapes
 
-Gently rounded rectangles: 14px on lens cards, toolbar and summary; 10px on buttons and fields; 3px on the canvas label tag and strip edges; full pills for verdict badges, role chips and the status pill. The video stage is square-cornered inside its card so the frame reads as a frame.
+Gently rounded rectangles: 14px on lens cards, toolbar and summary; 10px on buttons and fields; 3px on the canvas label tag; full pills for verdict badges and role chips. The video stage is square-cornered inside its card so the frame reads as a frame.
 
 ## Components
 
@@ -192,16 +190,13 @@ Gently rounded rectangles: 14px on lens cards, toolbar and summary; 10px on butt
 - **Role chip:** pill with a hairline border, a 6px amber or teal dot and the word "đồ cũ" / "đồ mới".
 
 ### Cards / Containers
-- **Lens card:** white panel, hairline border, 14px radius. Header (index square, model name, subtitle, verdict badge), dark stage, then the readout: live label row, confidence meter, history strip.
+- **Lens card:** white panel, hairline border, 14px radius. Header (index square, model name, subtitle, verdict badge), dark stage, then the readout: live label row and confidence meter.
 
 ### Inputs / Fields
 - **Video slot:** the only field in the session toolbar. 44px, dashed hairline when empty, solid with file name and size once filled, a clear button at the right; the Analyse button sits at its right end.
 
 ### Navigation
-- **App bar:** 56px white bar with a bottom hairline. Mark, product name, divider, h1; a status pill (green dot for ready, red for unreachable) and an API link at the right.
-
-### Shared Timeline (signature)
-Three label-history strips, one per lens, act as one timeline. Each frame is a verdict-coloured cell (1px gaps up to 160 frames, merged runs beyond). Hovering any strip draws the hover marker in all three; clicking seeks all three videos; the playhead is a 3px ink bar with a white halo. Only the strip under the pointer shows the tooltip.
+- **App bar:** 56px white bar with a bottom hairline. Mark, product name (Demo DATN), divider, h1, and an API link at the right.
 
 ### Canvas Label
 The box is stroked in the verdict colour (dashed when no boxes were supplied); the tag sits on the top edge, verdict fill, white 600-weight text, with a drawn check or cross before the label.

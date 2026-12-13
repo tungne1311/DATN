@@ -36,7 +36,6 @@ export function Results({ result, src, fileName, roleOf }: Props) {
   const [duration, setDuration] = useState(0)
   const [rate, setRate] = useState('1')
   const [fullscreen, setFullscreen] = useState(false)
-  const [hoverIndex, setHoverIndex] = useState<number | null>(null)
   const { frames } = result
   const index = frameIndexAt(frames, time)
 
@@ -224,10 +223,7 @@ export function Results({ result, src, fileName, roleOf }: Props) {
             roleOf={roleOf}
             src={src}
             frameIndex={index}
-            hoverIndex={hoverIndex}
-            onHoverFrame={setHoverIndex}
             registerVideo={registers[i]}
-            onSeekFrame={seekFrame}
           />
         ))}
       </div>

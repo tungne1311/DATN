@@ -59,15 +59,3 @@ export function analyzeVideo(input: AnalyzeInput, onUploadProgress?: (p: number)
   })
 }
 
-export interface Health {
-  status: string
-  device: string
-  num_classes: number
-  max_video_mb: number
-}
-
-export async function fetchHealth(): Promise<Health> {
-  const res = await fetch('/api/health')
-  if (!res.ok) throw new ApiError(detailOf(await res.json().catch(() => null), res.status))
-  return res.json()
-}

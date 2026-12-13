@@ -140,7 +140,7 @@ function StatusLine({ phase, compact }: { phase: Phase; compact?: boolean }) {
       <p className="text-[13px] text-foreground/80 tabular-nums">
         {uploading
           ? `Đang tải video lên… ${Math.round(phase.progress * 100)}%`
-          : `Đang chạy 3 mô hình trên từng khung… ${seconds.toFixed(0)} giây`}
+          : `Đang phân tích… ${seconds.toFixed(0)} giây`}
       </p>
     </div>
   )
